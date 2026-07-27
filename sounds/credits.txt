@@ -1,0 +1,42 @@
+Ambient sound credits — The Third Eye app
+All sourced from freesound.org
+
+water-lake-dawn.mp3
+  "Water-lap-against-rocks-lake.wav" by salilnair
+  https://freesound.org/people/salilnair/sounds/524688/
+  License: CC0 (no attribution required)
+  Swapped in 2026-07-18 to replace the original "Lake ambience at dawn" track,
+  which had audible bird cries baked into the recording that Meera didn't like.
+
+birds-woods.mp3
+  "20080528.forest.wind.soft.birds.flac" by dobroide
+  https://freesound.org/people/dobroide/sounds/54746/
+  License: CC-BY 4.0 (attribution required)
+  Pine forest ambiance in spring — Blackbird, Serin, Kite, Nightingale, with
+  soft breeze on pine and poplar trees. Chosen as a calmer, softer replacement
+  for the original busier bird recording per Meera's feedback (2026-07-18).
+
+wind-breeze.mp3
+  "a gentle breeze, wind 3" by mario1298
+  https://freesound.org/people/mario1298/sounds/181252/
+  License: CC0 (no attribution required)
+
+crickets-night.mp3
+  "AMBIENCE NIGHT FIELD CRICKET 01.wav" by sengjinn
+  https://freesound.org/people/sengjinn/sounds/175020/
+  License: CC0 (no attribution required)
+
+owl-hoot.mp3
+  "Owl Hoot" by Breviceps
+  https://freesound.org/people/Breviceps/sounds/465697/
+  License: CC0 (no attribution required)
+
+---
+One file requires attribution under CC-BY 4.0. Suggested credit line for the
+app's About/Credits area or footer:
+
+  "Forest ambience recording by dobroide (freesound.org), used under CC-BY 4.0."
+
+Retired (kept locally only, not deployed):
+  water-lake-dawn-old-birds.mp3.bak — juskiddink "Lake ambience at dawn" (had bird cries)
+  birds-woods-old-busy.mp3.bak — juskiddink "Small bird singing in the woods" (too busy)

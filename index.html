@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Third Eye — An interactive guide to hypnotherapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf6f1; --blush:#fbe9e6; --card:#f9dee0; --card-line:#f2cdd0;
+  --rose:#c56a6a; --rose-deep:#a94f4f; --rose-soft:#d99c94; --gold:#c9a227;
+  --ink:#6f574e; --ink-soft:#8a6f65;
+}
+*{box-sizing:border-box; margin:0}
+html,body{height:100%}
+body{font-family:'Outfit',Helvetica,sans-serif; font-weight:400; color:var(--ink); background:linear-gradient(180deg,var(--cream),var(--blush)); overflow:hidden}
+a{color:inherit; text-decoration:none}
+.serif{font-family:'Instrument Serif',Georgia,serif; font-weight:400}
+
+.app{position:relative; height:100%; height:100dvh; display:flex; flex-direction:column; max-width:560px; margin:0 auto}
+@media(min-width:640px){
+  body{display:flex; justify-content:center; overflow-y:auto}
+  .app{box-shadow:0 0 60px rgba(169,79,79,.14); border-left:1px solid var(--card-line); border-right:1px solid var(--card-line)}
+}
+.screens{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch}
+.screen{display:none; animation:fade .5s ease; padding:0 1.2rem 1.4rem}
+.screen .inner{max-width:520px; margin:0 auto}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+.hero{position:relative; height:36vh; min-height:250px; max-height:420px; margin:0 -1.2rem 0; overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 100%); mask-image:linear-gradient(180deg,#000 90%,transparent 100%)}
+.hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:38% 30%}
+.hero img.kf{opacity:0}
+.hero img.kf:first-child{opacity:1}
+
+.dfly{display:flex; justify-content:center; margin:-1.6rem auto .9rem; position:relative; z-index:2}
+
+#soundBtn{position:absolute; top:.9rem; right:.9rem; z-index:20; width:42px; height:42px; border-radius:50%; border:none; background:var(--rose); box-shadow:0 3px 12px rgba(169,79,79,.4); display:flex; align-items:center; justify-content:center; cursor:pointer}
+#soundBtn svg{width:20px; height:20px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+#soundBtn .waves{display:none}
+#soundBtn.on .waves{display:block}
+#soundBtn.on .off-slash{display:none}
+
+h1.big{font-size:clamp(1.8rem,6.6vw,2.4rem); font-style:italic; line-height:1.15; text-align:center; margin:0 0 .8rem; color:var(--rose)}
+p.lead{text-align:center; font-size:.93rem; line-height:1.65; color:var(--ink-soft); max-width:42ch; margin:0 auto 1.3rem}
+.eyebrow{font-size:.66rem; letter-spacing:.26em; text-transform:uppercase; color:var(--rose-soft); text-align:center; margin:1.6rem 0 .8rem}
+.screen:not(#s-journey) .inner > .eyebrow:first-child{margin-top:3.4rem}
+
+.panel{background:var(--card); border:1px solid var(--card-line); border-radius:20px; padding:1.15rem 1.3rem 1.25rem; margin-bottom:1rem; box-shadow:0 6px 24px rgba(197,106,106,.08)}
+.row1{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:.6rem}
+.phase{font-family:'Instrument Serif',serif; font-style:italic; font-size:1.3rem; color:var(--rose)}
+.hint{font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); opacity:.8}
+input[type=range]{width:100%; appearance:none; -webkit-appearance:none; height:26px; background:transparent; cursor:grab}
+#alt{direction:rtl}
+input[type=range]::-webkit-slider-runnable-track{height:3px; background:#ffffff; border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:19px; height:19px; border-radius:50%; background:var(--rose); border:2.5px solid #fff; margin-top:-8px; box-shadow:0 2px 8px rgba(169,79,79,.4)}
+input[type=range]::-moz-range-track{height:3px; background:#ffffff; border-radius:3px}
+input[type=range]::-moz-range-thumb{width:19px; height:19px; border-radius:50%; background:var(--rose); border:2.5px solid #fff}
+.ticks{display:flex; justify-content:space-between; font-size:.58rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); opacity:.85; margin-top:.4rem}
+.ticks span.on{color:var(--rose); font-weight:500}
+.phase-copy{margin-top:.75rem; font-size:.86rem; line-height:1.6; color:var(--ink); min-height:4em}
+
+.tabs{display:flex; justify-content:space-around; padding:.6rem .4rem calc(.7rem + env(safe-area-inset-bottom)); background:rgba(249,222,224,.85); backdrop-filter:blur(12px); border-top:1px solid var(--card-line)}
+.tab{background:none; border:none; color:var(--ink-soft); opacity:.75; font-family:inherit; font-size:.56rem; letter-spacing:.06em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:.3rem; cursor:pointer; padding:.2rem .3rem; flex:1; min-width:0}
+.tab svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+.tab.active{opacity:1; color:var(--rose)}
+
+.myth{perspective:900px; margin-bottom:.9rem; cursor:pointer}
+.myth-inner{position:relative; transition:transform .6s; transform-style:preserve-3d; min-height:126px}
+.myth.flip .myth-inner{transform:rotateY(180deg)}
+.face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:18px; padding:1.1rem 1.2rem; display:flex; flex-direction:column; justify-content:center}
+.face.front{background:var(--card); border:1px solid var(--card-line)}
+.face.back{background:#fffdfb; border:1px solid var(--card-line); transform:rotateY(180deg)}
+.face .q{font-family:'Instrument Serif',serif; font-style:italic; font-size:1.15rem; color:var(--rose-deep); margin-bottom:.3rem}
+.face .tap{font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); opacity:.7; margin-top:.5rem}
+.face.back p{font-size:.83rem; line-height:1.55; color:var(--ink)}
+.face.back .verdict{font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--rose); margin-bottom:.4rem}
+
+.breathe-wrap{display:flex; flex-direction:column; align-items:center; padding:1.2rem 0}
+#borb{width:180px; height:180px; border-radius:50%; border:1.5px solid var(--rose-soft); background:#fff8f5; display:flex; align-items:center; justify-content:center; transition:transform 4s ease-in-out, box-shadow 4s ease-in-out; box-shadow:0 0 30px rgba(217,156,148,.35); margin:1.2rem 0}
+#borb .serif{font-style:italic; font-size:1.2rem; color:var(--rose)}
+.btn{display:inline-block; background:var(--rose); color:#fff; border:none; font-family:inherit; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; padding:1rem 2.1rem; border-radius:999px; cursor:pointer; box-shadow:0 4px 14px rgba(169,79,79,.25)}
+.btn.ghost{background:transparent; border:1px solid var(--rose-soft); color:var(--rose); box-shadow:none}
+
+.cond{display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:1.2rem}
+
+.eft-hero{margin-bottom:0; height:62vh; min-height:420px; max-height:680px}
+.eft-kf{opacity:0; transition:opacity .45s ease; object-position:50% 18% !important}
+.eft-kf.active{opacity:1}
+@media(max-height:700px){ .eft-hero{height:52vh; min-height:360px} }
+.cond a{border:1px solid var(--card-line); background:#fffdfb; border-radius:24px; padding:.6rem 1.1rem; font-size:.8rem; color:var(--rose-deep)}
+.cond a:active{background:var(--card)}
+
+.book .panel{text-align:center}
+.small{font-size:.68rem; color:var(--ink-soft); opacity:.85; line-height:1.5; margin-top:.8rem}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <button id="soundBtn" aria-label="Toggle ambient sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24">
+      <path d="M4 9v6h4l5 4V5L8 9H4Z"/>
+      <path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>
+      <path class="off-slash" d="M17 8 L22 16 M22 8 L17 16"/>
+    </svg>
+  </button>
+  <div class="screens">
+
+    <section class="screen active" id="s-journey">
+      <div class="hero">
+        <img class="kf" data-p="0"    src="assets/chewy-1-day.jpg"    alt="Chewy the hedgehog resting under a cherry blossom tree beside a calm lake on a bright sunny day">
+        <img class="kf" data-p="0.25" src="assets/chewy-2-golden.jpg" alt="" aria-hidden="true">
+        <img class="kf" data-p="0.5"  src="assets/chewy-3-sunset.jpg" alt="" aria-hidden="true">
+        <img class="kf" data-p="0.75" src="assets/chewy-4-dusk.jpg"   alt="" aria-hidden="true">
+        <img class="kf" data-p="1"    src="assets/chewy-5-night.jpg"  alt="" aria-hidden="true">
+      </div>
+      <div class="dfly">
+        <svg width="96" height="52" viewBox="-48 -26 96 52" aria-hidden="true">
+          <g stroke="#c99a63" fill="none" stroke-width="1.4" stroke-linecap="round">
+            <line x1="0" y1="-9" x2="0" y2="16"/>
+            <circle cx="0" cy="-12" r="2.6" fill="#c99a63" stroke="none"/>
+            <path d="M0,-5 C-13,-16 -34,-18 -39,-10 C-34,-3 -12,-2 0,-3" fill="rgba(233,180,184,.55)"/>
+            <path d="M0,-5 C13,-16 34,-18 39,-10 C34,-3 12,-2 0,-3" fill="rgba(233,180,184,.55)"/>
+            <path d="M0,1 C-11,-4 -28,-4 -32,2 C-28,8 -10,7 0,4" fill="rgba(233,180,184,.4)"/>
+            <path d="M0,1 C11,-4 28,-4 32,2 C28,8 10,7 0,4" fill="rgba(233,180,184,.4)"/>
+          </g>
+          <g fill="#d9b26a"><circle cx="-40" cy="8" r="1.2"/><circle cx="42" cy="-14" r="1.4"/><circle cx="28" cy="14" r="1"/></g>
+        </svg>
+      </div>
+      <div class="inner">
+        <h1 class="big serif">How clinical hypnotherapy actually works</h1>
+        <p class="lead">Join Chewy the Hedgehog as he journeys into a peaceful trance state. Like Chewy, you'll remain awake, aware, and in control throughout the entire experience.</p>
+        <div class="panel">
+          <div class="row1">
+            <div class="phase serif" id="phaseName">Pre-talk</div>
+            <div class="hint">drag to go deeper</div>
+          </div>
+          <input type="range" id="alt" min="-20" max="10" step="0.1" value="10" aria-label="Session depth">
+          <div class="ticks"><span class="on">Pre-talk</span><span>Induction</span><span>Deepening</span><span>Suggestion</span></div>
+          <p class="phase-copy" id="phaseCopy">You're wide awake and fully informed. Meera talks with you about your healing goals, answers every question, and explains what clinical hypnotherapy is — and isn't.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-myths">
+      <div class="inner">
+        <div class="eyebrow">Myths &amp; truths</div>
+        <h1 class="big serif">What people fear about clinical hypnotherapy</h1>
+        <p class="lead">Tap a card. Most misconceptions come from stage entertainment, not evidence-based clinical work. Let Meera demystify what's really happening.</p>
+        <div class="myth"><div class="myth-inner">
+          <div class="face front"><div class="q">"I'll lose control."</div><div class="tap">Tap for the truth</div></div>
+          <div class="face back"><div class="verdict">Myth</div><p>You stay fully aware and in control the whole time. Your subconscious mind is always there to protect you — it will never follow any suggestion that conflicts with your values or ethics. Meera is a guide, never a puppeteer.</p></div>
+        </div></div>
+        <div class="myth"><div class="myth-inner">
+          <div class="face front"><div class="q">"I could get stuck in hypnosis."</div><div class="tap">Tap for the truth</div></div>
+          <div class="face back"><div class="verdict">Myth</div><p>Impossible. Clinical hypnotherapy is a natural state of focused attention — like being absorbed in a good book. If Meera stopped speaking, you'd naturally drift back to full alertness on your own. Your mind won't let you stay in a state that feels unsafe.</p></div>
+        </div></div>
+        <div class="myth"><div class="myth-inner">
+          <div class="face front"><div class="q">"Only weak-minded people can be hypnotized."</div><div class="tap">Tap for the truth</div></div>
+          <div class="face back"><div class="verdict">Myth</div><p>The opposite. Clinical hypnotherapy is a skill of focus and imagination — people with strong concentration and creativity often respond best. It's a true collaboration between you and Meera, not something done to you.</p></div>
+        </div></div>
+        <div class="myth"><div class="myth-inner">
+          <div class="face front"><div class="q">"It's just a placebo."</div><div class="tap">Tap for the truth</div></div>
+          <div class="face back"><div class="verdict">Fact: it's real</div><p>Clinical hypnotherapy is recognized by major medical bodies worldwide and has decades of research supporting its effectiveness for pain, anxiety, IBS, PTSD, and smoking cessation. Brain imaging shows measurably different neural activity during clinical hypnosis.</p></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-breathe">
+      <div class="inner">
+        <div class="eyebrow">Experience it</div>
+        <h1 class="big serif">One minute of focus</h1>
+        <p class="lead">This is how clinical hypnotherapy begins — not sleep, but deep, focused awareness. In your first session, Meera will guide you through this exact doorway to meaningful change.</p>
+        <div class="breathe-wrap">
+          <div id="borb"><span class="serif" id="btext">Ready?</span></div>
+          <button class="btn" id="bstart">Begin</button>
+          <p class="small" style="text-align:center">In the real app, this exercise is guided by Meera's voice — her presence and calm expertise throughout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-help">
+      <div class="inner">
+        <div class="eyebrow">Areas of healing</div>
+        <h1 class="big serif">What Meera specializes in</h1>
+        <p class="lead">Clinical hypnotherapy works differently for each person. Tap any area to explore how Meera creates meaningful, lasting change for your specific challenge.</p>
+        <div class="cond">
+          <a href="https://3rdeyehypnotherapy.com/anxiety-stress/">Anxiety &amp; stress</a>
+          <a href="https://3rdeyehypnotherapy.com/trauma/">Trauma &amp; PTSD</a>
+          <a href="https://3rdeyehypnotherapy.com/insomnia/">Insomnia</a>
+          <a href="https://3rdeyehypnotherapy.com/chronic-pain/">Chronic pain</a>
+          <a href="https://3rdeyehypnotherapy.com/phobias/">Phobias</a>
+          <a href="https://3rdeyehypnotherapy.com/smoking-cessation-vaping/">Smoking &amp; vaping</a>
+          <a href="https://3rdeyehypnotherapy.com/grief-loss/">Grief &amp; loss</a>
+          <a href="https://3rdeyehypnotherapy.com/clinical-depression/">Depression</a>
+          <a href="https://3rdeyehypnotherapy.com/working-with-kids/">Kids &amp; teens</a>
+          <a href="https://3rdeyehypnotherapy.com/pre-op-post-op-hypnosis/">Pre &amp; post-op</a>
+          <a href="https://3rdeyehypnotherapy.com/eating-disorders/">Eating disorders</a>
+          <a href="https://3rdeyehypnotherapy.com/adhd/">ADHD</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-eft-gate">
+      <div class="inner">
+        <div class="eyebrow">EFT tapping</div>
+        <h1 class="big serif">This section is trained in-person</h1>
+        <p class="lead">Meera walks you through EFT tapping during a session first, so it's safe and effective when you practice on your own. Enter the access code she gave you to continue.</p>
+        <div class="panel">
+          <input type="password" id="eftCode" placeholder="Access code" autocomplete="off" style="width:100%; background:#fffdfb; border:1px solid var(--card-line); border-radius:10px; padding:.8rem 1rem; font-family:inherit; font-size:.9rem; color:var(--ink); margin-bottom:.9rem">
+          <button class="btn" id="eftCodeSubmit" style="width:100%">Unlock</button>
+          <p class="small" id="eftCodeError" style="color:var(--rose-deep); display:none; text-align:center; margin-top:.7rem">That code didn't match. Please check with Meera.</p>
+        </div>
+        <p class="small" style="text-align:center">Don't have a code yet? <a href="https://3rdeyehypnotherapy.com/contact-us/" style="text-decoration:underline; color:var(--rose-deep)">Book a session with Meera</a> to learn EFT tapping safely first.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="s-eft-select">
+      <div class="inner">
+        <div class="eyebrow">EFT tapping</div>
+        <h1 class="big serif">Who's tapping today?</h1>
+        <p class="lead">Choose the guided sequence that fits.</p>
+        <div class="cond" style="flex-direction:column; align-items:stretch; gap:.9rem; margin-top:1.6rem">
+          <button class="btn eft-choice" data-mode="adult" style="padding:1.1rem; border-radius:16px">Adults</button>
+          <button class="btn ghost eft-choice" data-mode="kids" style="padding:1.1rem; border-radius:16px">Kids</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-eft-practice">
+      <div class="inner">
+        <a href="#" id="eftBack" style="display:inline-block; margin:1.4rem 0 0; font-size:.78rem; color:var(--rose-deep); text-decoration:underline">&larr; Choose again</a>
+        <div class="eyebrow">EFT tapping</div>
+        <h1 class="big serif" id="eftTitle">Tap your way to calm</h1>
+        <p class="lead" id="eftLead">The Emotional Freedom Technique pairs gentle tapping on specific points with a calming phrase, helping settle the nervous system in minutes. Drag through Chewy's sequence to see how it flows.</p>
+        <div class="hero eft-hero">
+          <img class="eft-kf" data-i="0" src="assets/eft/01-side-of-hand.jpg" alt="Chewy the hedgehog tapping the side of his hand">
+          <img class="eft-kf" data-i="1" src="assets/eft/02-eyebrow.jpg" alt="Chewy tapping his eyebrow">
+          <img class="eft-kf" data-i="2" src="assets/eft/03-side-of-eye.jpg" alt="Chewy tapping the side of his eye">
+          <img class="eft-kf" data-i="3" src="assets/eft/04-under-eye.jpg" alt="Chewy tapping under his eye">
+          <img class="eft-kf" data-i="4" src="assets/eft/05-under-nose.jpg" alt="Chewy tapping under his nose">
+          <img class="eft-kf" data-i="5" src="assets/eft/06-chin.jpg" alt="Chewy tapping his chin">
+          <img class="eft-kf" data-i="6" src="assets/eft/07-collarbone.jpg" alt="Chewy tapping his collarbone">
+          <img class="eft-kf" data-i="7" src="assets/eft/08-under-arm.jpg" alt="Chewy tapping under his arm">
+          <img class="eft-kf" data-i="8" src="assets/eft/09-top-of-head.jpg" alt="Chewy tapping the top of his head">
+        </div>
+        <div class="panel">
+          <div class="row1">
+            <div class="phase serif" id="eftName">Karate chop</div>
+            <div class="hint" id="eftStepCount">1 / 9</div>
+          </div>
+          <input type="range" id="eftSlider" min="0" max="8" step="1" value="0" aria-label="Tapping point">
+          <p class="phase-copy" id="eftCopy">Tap the outer edge of your hand while saying: "Even though I feel this way, I deeply and completely accept myself."</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen book" id="s-book">
+      <div class="inner">
+        <div class="eyebrow">Your healing journey begins</div>
+        <h1 class="big serif">Ready for meaningful change?</h1>
+        <p class="lead">Meera specializes in evidence-based counselling and clinical hypnotherapy in Calgary — in person or online across Alberta. Your first session is a free, no-pressure conversation about your unique needs and goals.</p>
+        <div class="panel">
+          <p style="font-size:.9rem; margin-bottom:1rem">Book a free consultation with Meera. Talk about what you're navigating, ask any questions, and explore whether clinical hypnotherapy is the right path for your healing journey.</p>
+          <a class="btn" href="https://3rdeyehypnotherapy.com/contact-us/">Book your free consult</a>
+        </div>
+        <div class="panel">
+          <p style="font-size:.9rem">Not quite ready? Meera has recorded a free guided relaxation audio to help you experience the calm focus that clinical hypnotherapy creates.</p>
+          <button class="btn ghost" style="margin-top:.8rem">Get the free audio</button>
+          <p class="small">In the real app, we'll send this to your email. One email, no spam, unsubscribe anytime.</p>
+        </div>
+        <p class="small" style="text-align:center; opacity:.6">Forest ambience recording by dobroide (freesound.org), used under CC-BY 4.0.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-s="s-journey"><svg viewBox="0 0 24 24"><path d="M2 12 Q12 4 22 12 Q12 20 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Journey</button>
+    <button class="tab" data-s="s-myths"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1-1.5 2.4"/><circle cx="12" cy="18" r=".5"/><circle cx="12" cy="12" r="10"/></svg>Myths</button>
+    <button class="tab" data-s="s-breathe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Breathe</button>
+    <button class="tab" id="tabEft" data-s="s-eft-gate"><svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 12V5a1.5 1.5 0 0 1 3 0v7"/><path d="M14 12.5V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 8.5a1.5 1.5 0 0 1 3 0V15c0 3.5-2 7-6.5 7-3 0-4.5-1-6-3l-3-4.5c-.5-.8-.2-1.8.6-2.2.7-.4 1.6-.2 2.1.5L9 15"/></svg>Tapping</button>
+    <button class="tab" data-s="s-help"><svg viewBox="0 0 24 24"><path d="M12 21C7 17 3 13.5 3 9.5 3 7 5 5 7.5 5c1.7 0 3.4 1 4.5 2.6C13.1 6 14.8 5 16.5 5 19 5 21 7 21 9.5c0 4-4 7.5-9 11.5Z"/></svg>Help with</button>
+    <button class="tab" data-s="s-book"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Book</button>
+  </nav>
+</div>
+
+<script>
+const slider = document.getElementById('alt');
+const phaseName = document.getElementById('phaseName');
+const phaseCopy = document.getElementById('phaseCopy');
+const keyframes = Array.from(document.querySelectorAll('.hero img.kf')).map(img => ({
+  el: img, p: parseFloat(img.dataset.p)
+})).sort((a,b) => a.p - b.p);
+const tickEls = document.querySelectorAll('.ticks span');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target = parseFloat(slider.value), shown = target;
+
+const phases = [
+  {min:2,   tick:0, name:'Pre-talk',   copy:"You're wide awake and fully informed. Meera talks with you about your healing goals, answers every question, and explains what clinical hypnotherapy is — and isn't."},
+  {min:-1,  tick:1, name:'Induction',  copy:"Slow, guided breathing and a single point of focus. Your attention narrows gently, outside noise fades — and you stay fully aware the entire time."},
+  {min:-7,  tick:2, name:'Deepening',  copy:"Imagery like descending a staircase guides you into a deeply focused, receptive state. Profoundly relaxed, yet always in control and able to surface whenever you choose."},
+  {min:-13, tick:3, name:'Suggestion', copy:"The heart of the work. With your conscious mind quiet, Meera's evidence-based suggestions work directly with your subconscious — where real, lasting change happens."},
+  {min:-99, tick:3, name:'The subconscious', copy:"The deepest, most receptive state of awareness. This part of your mind — where your patterns and beliefs live — is now fully open and ready for meaningful change. Chewy is completely at peace."}
+];
+const emergence = {tick:null, name:'Emergence', copy:"Rising gently back toward full alertness, step by step. You could have surfaced at any moment — in clinical hypnotherapy, you are always the one in control."};
+let curPhase = null;
+function updatePhase(a){
+  const rising = (target - shown) > 0.4 && a > -19 && a < 2;
+  const p = rising ? emergence : phases.find(x => a >= x.min) || phases[phases.length-1];
+  if(p !== curPhase){
+    curPhase = p;
+    phaseName.textContent = p.name;
+    phaseCopy.textContent = p.copy;
+    tickEls.forEach((el,i) => el.classList.toggle('on', i === p.tick));
+  }
+}
+slider.addEventListener('input', () => { target = parseFloat(slider.value); });
+
+function ease(x){ return x*x*(3-2*x); }
+
+/* ---- Ambient soundscape: real field recordings (CC0 / CC-BY, see credits.txt), mixed live ---- */
+const soundBtn = document.getElementById('soundBtn');
+let audioCtx = null, soundOn = false, audioNodes = null;
+let dayFactor = 1, duskFactor = 0, nightFactor = 0;
+let owlCooldown = 0;
+
+const SOUND_SOURCES = {
+  water:    'sounds/water-lake-dawn.mp3',
+  wind:     'sounds/wind-breeze.mp3',
+  birds:    'sounds/birds-woods.mp3',
+  crickets: 'sounds/crickets-night.mp3',
+  owl:      'sounds/owl-hoot.mp3'
+};
+
+function makeLoopLayer(ctx, master, src, initialGain){
+  const el = new Audio(src);
+  el.loop = true; el.crossOrigin = 'anonymous'; el.preload = 'auto';
+  const node = ctx.createMediaElementSource(el);
+  const gain = ctx.createGain(); gain.gain.value = initialGain;
+  node.connect(gain); gain.connect(master);
+  return { el, gain };
+}
+
+function initAudio(){
+  audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  const master = audioCtx.createGain(); master.gain.value = 0.9; master.connect(audioCtx.destination);
+
+  const water = makeLoopLayer(audioCtx, master, SOUND_SOURCES.water, 0.5);
+  const wind = makeLoopLayer(audioCtx, master, SOUND_SOURCES.wind, 0.34);
+  const birds = makeLoopLayer(audioCtx, master, SOUND_SOURCES.birds, 0.22);
+  const crickets = makeLoopLayer(audioCtx, master, SOUND_SOURCES.crickets, 0);
+
+  const owlEl = new Audio(SOUND_SOURCES.owl); owlEl.preload = 'auto';
+  const owlNode = audioCtx.createMediaElementSource(owlEl);
+  const owlGain = audioCtx.createGain(); owlGain.gain.value = 0.5;
+  owlNode.connect(owlGain); owlGain.connect(master);
+
+  [water.el, wind.el, birds.el, crickets.el].forEach(el => el.play().catch(()=>{}));
+
+  audioNodes = { master, water, wind, birds, crickets, owlEl, owlGain };
+  soundOn = true;
+}
+
+let owlHasHootedThisNight = false;
+function maybeTriggerOwl(){
+  if(!soundOn || !audioNodes) return;
+  const now = performance.now ? performance.now() : Date.now();
+  if(nightFactor < 0.35){ owlHasHootedThisNight = false; return; }
+  if(now < owlCooldown) return;
+  const firstHoot = !owlHasHootedThisNight && nightFactor > 0.35;
+  const chance = firstHoot ? 1 : (nightFactor - 0.15);
+  if(Math.random() < chance){
+    owlHasHootedThisNight = true;
+    owlCooldown = now + 5000 + Math.random()*6000;
+    try{ audioNodes.owlEl.currentTime = 0; audioNodes.owlEl.play().catch(()=>{}); }catch(e){}
+  }
+}
+
+soundBtn.addEventListener('click', () => {
+  if(!audioCtx){ initAudio(); }
+  else if(audioCtx.state === 'running'){
+    audioCtx.suspend();
+    [audioNodes.water.el, audioNodes.wind.el, audioNodes.birds.el, audioNodes.crickets.el].forEach(el => el.pause());
+    soundOn = false;
+  } else {
+    audioCtx.resume();
+    [audioNodes.water.el, audioNodes.wind.el, audioNodes.birds.el, audioNodes.crickets.el].forEach(el => el.play().catch(()=>{}));
+    soundOn = true;
+  }
+  soundBtn.classList.toggle('on', soundOn);
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+});
+
+const KF_SPACING = keyframes.length > 1 ? (keyframes[1].p - keyframes[0].p) : 1;
+function applySceneCrossfade(p){
+  const raw = keyframes.map(kf => Math.max(0, 1 - Math.abs(p - kf.p) / KF_SPACING));
+  const sharp = raw.map(w => w*w*w*(w*(w*6-15)+10));
+  const sum = sharp.reduce((a,b) => a+b, 0) || 1;
+  keyframes.forEach((kf,i) => { kf.el.style.opacity = (sharp[i]/sum).toFixed(3); });
+}
+
+function frame(){
+  shown += (target - shown) * (reduced ? 1 : 0.07);
+  const p = Math.max(0, Math.min(1, (10 - shown) / 30));
+  applySceneCrossfade(p);
+  updatePhase(shown);
+
+  dayFactor = Math.max(0, 1 - p*1.4);
+  duskFactor = Math.max(0, Math.min(1, (p - 0.4) / 0.3));
+  nightFactor = Math.max(0, (p - 0.55) / 0.45);
+  if(audioCtx && audioNodes){
+    const t = audioCtx.currentTime;
+    audioNodes.water.gain.gain.setTargetAtTime(0.42 + p*0.18, t, 0.6);
+    audioNodes.wind.gain.gain.setTargetAtTime(0.34 * (1 - p*0.45), t, 0.6);
+    audioNodes.birds.gain.gain.setTargetAtTime(0.22 * dayFactor, t, 0.6);
+    audioNodes.crickets.gain.gain.setTargetAtTime(0.32 * duskFactor, t, 0.6);
+    maybeTriggerOwl();
+  }
+
+  requestAnimationFrame(frame);
+}
+
+const decodePromises = keyframes.map(kf => kf.el.decode ? kf.el.decode().catch(()=>{}) : Promise.resolve());
+Promise.race([Promise.all(decodePromises), new Promise(r => setTimeout(r, 1200))]).then(() => {
+  requestAnimationFrame(frame);
+});
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('.screens').scrollTop = 0;
+}
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  if(t.id === 'tabEft'){
+    showScreen(sessionStorage.getItem('eftUnlocked') === '1' ? 's-eft-select' : 's-eft-gate');
+  } else {
+    showScreen(t.dataset.s);
+  }
+}));
+
+document.querySelectorAll('.myth').forEach(m => m.addEventListener('click', () => m.classList.toggle('flip')));
+
+/* ---- EFT tapping: access code gate ---- */
+const EFT_ACCESS_CODE = 'chewy2026';
+const eftCodeInput = document.getElementById('eftCode');
+const eftCodeSubmit = document.getElementById('eftCodeSubmit');
+const eftCodeError = document.getElementById('eftCodeError');
+
+function tryEftCode(){
+  const val = (eftCodeInput.value || '').trim().toLowerCase();
+  if(val === EFT_ACCESS_CODE){
+    sessionStorage.setItem('eftUnlocked', '1');
+    eftCodeError.style.display = 'none';
+    eftCodeInput.value = '';
+    showScreen('s-eft-select');
+  } else {
+    eftCodeError.style.display = 'block';
+  }
+}
+eftCodeSubmit.addEventListener('click', tryEftCode);
+eftCodeInput.addEventListener('keydown', e => { if(e.key === 'Enter') tryEftCode(); });
+
+document.getElementById('eftBack').addEventListener('click', e => {
+  e.preventDefault();
+  showScreen('s-eft-select');
+});
+
+/* ---- EFT tapping sequence ---- */
+const EFT_POINTS_ADULT = [
+  { name:'Karate chop', copy:'Tap the outer edge of your hand while saying: "Even though I feel this way, I deeply and completely accept myself."' },
+  { name:'Eyebrow',     copy:'Tap the inner edge of your eyebrow, just above the bridge of your nose.' },
+  { name:'Side of eye', copy:'Tap the bone at the outer corner of your eye.' },
+  { name:'Under eye',   copy:'Tap gently on the bone just under your eye.' },
+  { name:'Under nose',  copy:'Tap the small area between your nose and upper lip.' },
+  { name:'Chin',        copy:'Tap the crease between your lower lip and chin.' },
+  { name:'Collarbone',  copy:'Tap just below where your collarbone and breastbone meet.' },
+  { name:'Under arm',   copy:'Tap the side of your body, about four inches below your armpit.' },
+  { name:'Top of head', copy:'Finish by tapping gently on the crown of your head, taking one slow breath.' },
+];
+const EFT_POINTS_KIDS = [
+  { name:'Karate chop', copy:'Tap the side of your hand and say: "Even though I feel this way, I’m still awesome!"' },
+  { name:'Eyebrow',     copy:'Tap just above your eyebrow.' },
+  { name:'Side of eye', copy:'Tap next to the corner of your eye.' },
+  { name:'Under eye',   copy:'Tap gently under your eye.' },
+  { name:'Under nose',  copy:'Tap right under your nose.' },
+  { name:'Chin',        copy:'Tap your chin.' },
+  { name:'Collarbone',  copy:'Tap below your neck, on your chest.' },
+  { name:'Under arm',   copy:'Tap under your arm, like a chicken wing!' },
+  { name:'Top of head', copy:'Finish with a big tap on top of your head, then take a deep breath!' },
+];
+const EFT_TITLES = {
+  adult: { title:'Tap your way to calm', lead:'The Emotional Freedom Technique pairs gentle tapping on specific points with a calming phrase, helping settle the nervous system in minutes. Drag through Chewy’s sequence to see how it flows.' },
+  kids:  { title:'Tap along with Chewy!', lead:'Chewy uses tapping to feel calm and brave. Slide through and tap each spot along with him!' }
+};
+let EFT_POINTS = EFT_POINTS_ADULT;
+
+const eftSlider = document.getElementById('eftSlider');
+const eftName = document.getElementById('eftName');
+const eftCopy = document.getElementById('eftCopy');
+const eftStepCount = document.getElementById('eftStepCount');
+const eftFrames = Array.from(document.querySelectorAll('.eft-kf'));
+const eftTitle = document.getElementById('eftTitle');
+const eftLead = document.getElementById('eftLead');
+
+function updateEft(){
+  const i = parseInt(eftSlider.value, 10);
+  const pt = EFT_POINTS[i];
+  eftName.textContent = pt.name;
+  eftCopy.textContent = pt.copy;
+  eftStepCount.textContent = `${i+1} / ${EFT_POINTS.length}`;
+  eftFrames.forEach(f => f.classList.toggle('active', parseInt(f.dataset.i,10) === i));
+}
+eftSlider.addEventListener('input', updateEft);
+const eftDecodes = eftFrames.map(f => f.decode ? f.decode().catch(()=>{}) : Promise.resolve());
+Promise.race([Promise.all(eftDecodes), new Promise(r => setTimeout(r, 1200))]).then(updateEft);
+updateEft();
+
+document.querySelectorAll('.eft-choice').forEach(btn => btn.addEventListener('click', () => {
+  const mode = btn.dataset.mode;
+  EFT_POINTS = mode === 'kids' ? EFT_POINTS_KIDS : EFT_POINTS_ADULT;
+  eftTitle.textContent = EFT_TITLES[mode].title;
+  eftLead.textContent = EFT_TITLES[mode].lead;
+  eftSlider.value = 0;
+  updateEft();
+  showScreen('s-eft-practice');
+}));
+
+const borb = document.getElementById('borb');
+const btext = document.getElementById('btext');
+const bstart = document.getElementById('bstart');
+let breathing = false, btimer = [];
+bstart.addEventListener('click', () => {
+  if(breathing){ btimer.forEach(clearTimeout); btimer=[]; breathing=false; bstart.textContent='Begin'; btext.textContent='Ready?'; borb.style.transform='scale(1)'; return; }
+  breathing = true; bstart.textContent = 'Stop';
+  const cycle = (i) => {
+    if(!breathing || i >= 6){ breathing=false; bstart.textContent='Begin'; btext.textContent='Well done.'; borb.style.transform='scale(1)'; return; }
+    btext.textContent = 'Breathe in…'; borb.style.transform = 'scale(1.35)'; borb.style.boxShadow = '0 0 60px rgba(217,156,148,.55)';
+    btimer.push(setTimeout(() => {
+      btext.textContent = 'Hold…';
+      btimer.push(setTimeout(() => {
+        btext.textContent = 'And out…'; borb.style.transform = 'scale(1)'; borb.style.boxShadow = '0 0 30px rgba(217,156,148,.35)';
+        btimer.push(setTimeout(() => cycle(i+1), 4200));
+      }, 2000));
+    }, 4200));
+  };
+  cycle(0);
+});
+</script>
+</body>
+</html>
